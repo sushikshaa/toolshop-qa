@@ -4,7 +4,10 @@ const { getAvailableProduct } = require('../../helpers/cart-helper');
 test('add, update and remove a product', async ({ page, request }) => {
   const product = await getAvailableProduct(request);
   await page.goto(`/product/${product.id}`);
-  await page.getByTestId('add-to-cart').click();
+
+  const addToCart = page.getByTestId('add-to-cart');
+  await expect(addToCart).toBeEnabled();
+  await addToCart.click();
   await expect(page.getByTestId('cart-quantity')).toHaveText('1');
 
   await page.getByTestId('nav-cart').click();
